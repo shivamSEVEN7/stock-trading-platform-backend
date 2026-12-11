@@ -1,0 +1,90 @@
+# ===============================
+# Server Configuration
+# ===============================
+server:
+  port: 8088
+
+spring:
+  application:
+    name: notification-service
+
+  # ===============================
+  # PostgreSQL Configuration
+  # ===============================
+  datasource:
+    url: jdbc:postgresql://localhost:5433/notification_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # ===============================
+  # JPA / Hibernate Configuration
+  # ===============================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # ===============================
+  # Kafka Configuration
+  # ===============================
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+
+    consumer:
+      group-id: tradely-notification-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+    listener:
+      ack-mode: manual_immediate
+      concurrency: 3
+
+  # ===============================
+  # Mail Configuration
+  # ===============================
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.tradely.notificationservice: DEBUG
+    org.springframework.kafka: INFO
+
+jwt:
+  public-key-path: file:///E:/Stock-Trading-App(Backend)/keys/public.pem

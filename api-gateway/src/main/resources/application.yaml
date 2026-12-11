@@ -1,0 +1,19 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: api-gateway
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  private-key-path: file:///E:/Stock-Trading-App(Backend)/keys/private.pem
+  public-key-path: file:///E:/Stock-Trading-App(Backend)/keys/public.pem
+  access-expiry: 1200

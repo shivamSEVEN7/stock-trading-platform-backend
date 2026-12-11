@@ -1,28 +1,37 @@
 package com.trading.userservice.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class RegisterRequest {
-    @NotBlank(message = "Email is Required")
-    @Email(message = "Invalid Email format")
-    private String email;
+import java.time.LocalDate;
 
-    @NotBlank(message = "Password is Required")
-    private String password;
+public record RegisterRequest(
 
-    @NotBlank(message = "First Name is Required")
-    private String firstName;
+        @NotBlank
+        @Pattern(regexp = "^[a-zA-Z][a-zA-Z0-9]{2,29}$",
+                message = "Username must be 3-30 characters, start with a letter, and contain only letters and numbers")
+        String username,
 
-    @NotBlank(message = "Last Name is Required")
-    private String lastName;
+        @NotBlank @Size(max = 50)
+        String firstName,
+        @NotBlank @Size(max = 50)
+        String lastName,
+        @NotNull
+        LocalDate dateOfBirth,
 
-    private BigDecimal initialDeposit = BigDecimal.valueOf(10000);
-}
+        @NotBlank @Email @Size(max = 255)
+        String email,
+
+        @NotBlank
+        @Pattern(
+                regexp = "^[6-9][0-9]{9}$",
+                message = "Enter a valid 10-digit Indian mobile number"
+        )
+        String phone,
+
+        @NotBlank @Size(min = 8, max = 72, message = "Password must be 8-72 characters")
+        String password
+) {}

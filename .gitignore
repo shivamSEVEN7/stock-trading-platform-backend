@@ -24,3 +24,28 @@ logs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Keys & Secrets
+keys/
+*.pem
+
+# Build artifacts & archives
+*.zip
+*.tar.gz
+*.war
+*.jar
+!**/src/main/**/*.jar
+
+# Design notes & temporary docs (local only)
+*-design-review.txt
+*-file-breakdown.txt
+n-service.txt
+frontend.md
+
+# IDE/Editor backups
+*~
+*.swp
+*.swo
+
+# Local AI/Assistant config
+CLAUDE.md

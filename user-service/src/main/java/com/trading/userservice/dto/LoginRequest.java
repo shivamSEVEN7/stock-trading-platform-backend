@@ -1,19 +1,16 @@
 package com.trading.userservice.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.Size;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class LoginRequest {
-    @NotBlank(message = "Email is Required")
-    @Email(message = "Invalid Email format")
-    private String email;
 
-    @NotBlank(message = "Password is Required")
-    private String password;
-}
+public record LoginRequest(
+
+        @NotBlank(message = "Username, email or phone is required")
+        @Size(max = 255, message = "Identifier is too long")
+        String identifier,
+        @NotBlank(message = "Password is required")
+        @Size(max = 72, message = "Password is too long")
+        String password,
+        Boolean rememberMe
+) {}
